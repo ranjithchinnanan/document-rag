@@ -2,6 +2,8 @@
 
 A simple retrieval-augmented generation (RAG) system for answering questions about PDF documents.  
 
+This version is adapted from [fkodom/document-rag](https://github.com/fkodom/document-rag), under the MIT License. It adds a guard against overwriting an existing vector DB cache. See [LICENSE](LICENSE) for the original copyright.
+
 > **Note:** RAG responses do not depend on chat history -- only the provided documents.  Each question should be self-contained, and not depend on previous questions or answers.
 
 
@@ -23,6 +25,8 @@ pip install -e .
 pip install -e ".[test]"
 pre-commit install
 ```
+
+The chatbot creates a new vector DB cache (default `data/vector_db`) for each run. It stops if that path already exists and does not delete it. For another run, set `DOCUMENT_RAG_VECTOR_DB_CACHE_DIR` to a new, non-existing path (for example, `set DOCUMENT_RAG_VECTOR_DB_CACHE_DIR=data\run2` in Windows Command Prompt). Caches persist until you remove them.
 
 Run the `chatbot.py` script:
 

@@ -1,5 +1,4 @@
 import os
-import shutil
 
 from document_rag.rag import RAG
 from document_rag.settings import Settings
@@ -30,8 +29,11 @@ if __name__ == "__main__":
             print(f"File extension '{ext}' for '{path}' not supported. Must be PDF.")
             exit(1)
 
-    shutil.rmtree(Settings().DOCUMENT_RAG_VECTOR_DB_CACHE_DIR, ignore_errors=True)
-    rag = RAG.from_settings()
+    settings = Settings()
+    cache_dir = settings.DOCUMENT_RAG_VECTOR_DB_CACHE_DIR
+    if os.path.exists(cache_dir):
+        parser.error(f"Vector DB cache already exists: {cache_dir}. Choose a new DOCUMENT_RAG_VECTOR_DB_CACHE_DIR; existing data was not deleted.")
+    rag = RAG.from_settings(settings=settings)
     rag.add_pdf_documents(paths=args.documents, verbose=True)
     print("Ingested PDF documents. Please ask your questions.")
 
